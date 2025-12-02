@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <title>SHAKTI-IND Home</title>
+
+    <style>
+    :root{
+        --background-color: #ffffff;
+        --text-color: #222;
+        --saffron: #FF9933;
+        --green: #138808;
+        --logo-font-size: 1rem;
+        --container-radius: 20px;
+        --container-gap: 20px;
+        --btn-padding: 12px 28px;
+        --btn-font-size: 1.05rem;
+        --max-desktop-width: 1200px;
+    }
+
+    /* Reset + base */
+    *{box-sizing: border-box}
+    html,body{
+        height:100%;
+        margin:0;
+        padding:0;
+        background:var(--background-color);
+        color:var(--text-color);
+        font-family: 'Poppins', sans-serif;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Logos */
+    .logo, .logo2{
+        position:fixed;
+        left:16px;
+        z-index:40;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .logo{
+        top:18px;
+        font-weight:900;
+        font-size:var(--logo-font-size);
+        letter-spacing:1px;
+        background: linear-gradient(90deg, var(--saffron) 50%, var(--green) 50%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .logo2{
+        top:40px;
+        font-weight:700;
+        font-size:calc(var(--logo-font-size) - 0.02rem);
+        letter-spacing:0.6px;
+        background: linear-gradient(90deg, var(--saffron) 30%, var(--green) 40%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* MAIN BOX - responsive base */
+    .main-box{
+        /* center container */
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        width: min(95%, var(--max-desktop-width));
+        height: 86vh;
+        background: #fff;
+        border-radius: var(--container-radius);
+        box-shadow: 0 14px 48px rgba(17,24,39,0.08);
+        padding: var(--container-gap);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* content area */
+    .box-content{
+        flex:1;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:16px;
+        padding: 12px;
+        text-align:center;
+    }
+
+    .box-content h2{
+        margin:0;
+        font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+        font-weight:700;
+        color:var(--text-color);
+    }
+
+    .start-btn{
+        --g: linear-gradient(90deg, var(--saffron), var(--green));
+        appearance:none;
+        border: none;
+        padding: var(--btn-padding);
+        border-radius: 10px;
+        background: rgb(6, 148, 41);
+        color: #fff;
+        font-weight:700;
+        font-size: var(--btn-font-size);
+        cursor:pointer;
+        transition: transform .18s ease, box-shadow .18s ease;
+        box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08);
+    }
+    .start-btn:active{ transform: translateY(1px) }
+    .start-btn:hover{ transform: scale(1.03) }
+
+    /* iframe full size inside container */
+    .frame-wrap{
+        width:100%;
+        height:100%;
+        display:block;
+        position:relative;
+    }
+    iframe{
+        width:100%;
+        height:100%;
+        border:0;
+        display:none; /* will be shown when loaded */
+    }
+
+    /* small helper: when iframe has "visible" class, show it */
+    iframe.visible{ display:block; }
+
+    /* ---------- Responsive tweaks ---------- */
+
+    /* Tablet */
+    @media (max-width: 900px){
+        :root{
+            --container-radius: 18px;
+            --container-gap: 14px;
+            --btn-padding: 10px 22px;
+            --btn-font-size: 1rem;
+        }
+
+        .main-box{
+            width: 95%;
+            height: 86vh;
+            padding: 14px;
+        }
+
+        .logo{ top:12px; left:12px; font-size:0.95rem }
+        .logo2{ top:34px; left:12px; font-size:0.85rem }
+    }
+
+    /* Mobile portrait */
+    @media (max-width: 600px){
+        :root{
+            --container-radius: 14px;
+            --container-gap: 12px;
+            --btn-padding: 10px 18px;
+            --btn-font-size: 0.98rem;
+            --logo-font-size: 0.95rem;
+        }
+
+        /* Let the container occupy almost all safe area on phone */
+        .main-box{
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            width: calc(100% - 20px);
+            height: calc(100vh - 24px);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        /* stack the welcome text a bit tighter */
+        .box-content{ gap:10px; padding:8px }
+        .box-content h2{ font-size: 1.2rem }
+
+        /* shrink logos to avoid overlap */
+        .logo{ top:10px; left:10px; font-size:0.88rem }
+        .logo2{ top:28px; left:10px; font-size:0.78rem }
+
+        /* allow page scrolling if needed on tiny screens */
+        html,body{ overflow:auto; -webkit-overflow-scrolling: touch; }
+    }
+
+    /* Very large screens - make container a bit taller/centered visual */
+    @media (min-width: 1600px){
+        .main-box{
+            height: 88vh;
+            padding: 28px;
+            border-radius: 24px;
+        }
+    }
+
+    /* Small UX: show a simple loader indicator over the box while iframe loads */
+    .loader {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items:center;
+        justify-content:center;
+        background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.6));
+        z-index: 30;
+    }
+    .loader.visible { display:flex; }
+
+    .dot {
+        width:10px;height:10px;border-radius:50%;background:#ddd;margin:6px;
+        animation: bounce 0.9s infinite ease-in-out;
+    }
+    .dot:nth-child(2){ animation-delay: .12s }
+    .dot:nth-child(3){ animation-delay: .24s }
+    @keyframes bounce { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-8px) } }
+    </style>
+</head>
+
+<body>
+
+    <!-- Logos -->
+    <div class="logo" aria-hidden="true">
+        <span class="saffron">SHAKTI</span><span class="green">-IND</span>
+    </div>
+    <div class="logo2" aria-hidden="true">Community</div>
+
+    <!-- MAIN PAGE BOX -->
+    <div class="main-box" role="main" aria-label="Shakti chat container">
+
+        <!-- WELCOME / CTA -->
+        <div class="box-content" id="welcomeScreen" aria-hidden="false">
+            <h2 style="color: rgb(106, 192, 242);">Messenger By shakti-ind</h2>
+            <p style="margin:0;color:#666;font-size:0.95rem;max-width:720px;">Be Brave Enough To Know Trust Worthy !!
+            </p>
+            <button class="start-btn" id="startBtn" aria-controls="chatFrame" aria-expanded="false">Get Started</button>
+        </div>
+
+        <!-- loader shown while iframe loads -->
+        <div class="loader" id="loader" aria-hidden="true">
+            <div style="display:flex;align-items:center;">
+                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- IFRAME wrapper -->
+        <div class="frame-wrap" style="display:none;" id="frameWrap">
+            <iframe id="chatFrame" name="chatFrame" title="Shakti chat frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+
+    </div>
+
+<script>
+(function(){
+    const startBtn = document.getElementById('startBtn');
+    const welcome = document.getElementById('welcomeScreen');
+    const frame = document.getElementById('chatFrame');
+    const frameWrap = document.getElementById('frameWrap');
+    const loader = document.getElementById('loader');
+
+    // Put your chat URL here
+    const CHAT_URL = "https://shaktichatind.vercel.app/";
+
+    function showLoader(show){
+        if(show){
+            loader.classList.add('visible');
+            loader.setAttribute('aria-hidden','false');
+        } else {
+            loader.classList.remove('visible');
+            loader.setAttribute('aria-hidden','true');
+        }
+    }
+
+    function openChat(){
+        // Accessibility: mark expanded
+        startBtn.setAttribute('aria-expanded','true');
+
+        // show loader and prepare frame
+        showLoader(true);
+        frameWrap.style.display = 'block';
+
+        // hide welcome text after small delay for smoother transition
+        setTimeout(()=> welcome.style.display = 'none', 220);
+
+        // set src (this starts loading)
+        frame.src = CHAT_URL;
+
+        // when iframe loads, hide loader and show iframe
+        frame.addEventListener('load', function onLoad(){
+            frame.classList.add('visible');
+            showLoader(false);
+            // remove listener after first load
+            frame.removeEventListener('load', onLoad);
+        }, { once: true });
+
+        // If iframe is blocked by browser or CSP, provide fallback after timeout
+        const fallbackTimeout = setTimeout(()=>{
+            // if still loading after 8s, hide loader and show a fallback button
+            if(!frame.classList.contains('visible')){
+                showLoader(false);
+                const fallback = document.createElement('div');
+                fallback.style.padding = "18px";
+                fallback.style.textAlign = "center";
+                fallback.innerHTML = `
+                    <p style="color:#666;margin:0 0 10px">If the chat didn't load, open it in a new tab.</p>
+                    <a href="${CHAT_URL}" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#f3f4f6;color:#111;text-decoration:none;font-weight:600">Open Chat in New Tab</a>
+                `;
+                frameWrap.innerHTML = ''; // clear iframe area
+                frameWrap.appendChild(fallback);
+            }
+        }, 8000);
+
+        // clear timeout if iframe loads
+        frame.addEventListener('load', ()=> clearTimeout(fallbackTimeout), { once: true });
+    }
+
+    // wire button
+    startBtn.addEventListener('click', openChat);
+
+    // allow pressing Enter key to open
+    startBtn.addEventListener('keyup', (e)=> { if(e.key === 'Enter') openChat(); });
+
+    // improve layout on mobile: if viewport is small, allow body scrolling
+    function adjustOverflow(){
+        if(window.innerWidth <= 600) document.documentElement.style.overflow = 'auto';
+        else document.documentElement.style.overflow = '';
+    }
+    adjustOverflow();
+    window.addEventListener('resize', adjustOverflow);
+})();
+</script>
+
+</body>
+</html>

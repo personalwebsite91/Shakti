@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;900&display=swap" rel="stylesheet">
+    <title>SHAKTI-IND Home</title>
+    <style>
+        :root {
+            --background-color: hsl(0, 0%, 100%);
+            --text-color: #333;
+            --saffron: #FF9933;
+            --green: #138808;
+            --logo-height: 80px;
+            --container-margin: 20px;
+            /* New margin to separate it from the edges */
+            --container-border-radius: 12px;
+            /* Defines the corner bend */
+            /* ... existing variables ... */
+            --logo-height: 100px;
+            /* Increased for logo/stories clearance */
+            --elegant-bg: #ffffff;
+            /* Added back elegant background color */
+
+            /* ADDED MISSING VARIABLES FOR RIGHT SIDE POSITIONING: */
+            --header-offset: 90px;
+            /* Safer estimated height of the top-right info-header */
+            --profile-card-width: 280px;
+            /* Define profile card width */
+            --nav-bar-width:  90px;
+            /* Width for the vertical icon bar */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: var(--background-color);
+            transition: background 0.3s ease;
+
+            /* Start hidden to prevent flash */
+            opacity: 0;
+            transform: scale(2);
+            transition: opacity 0.2s ease;
+        }
+
+        /* Logo Styling */
+        .logo {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--saffron) 50%, var(--green) 50%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 20;
+            transition: all 0.9s ease-out 0.2s;
+        }
+
+        /* Search bar beside logo */
+        .top-search-bar {
+            position: fixed;
+            top: 24px;
+            left: 17%;
+            /* Adjust spacing from logo */
+            z-index: 20;
+        }
+
+        .top-search-bar input {
+            padding: 8px 14px;
+            width: 220px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 0.9rem;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        /* Clean hover + active effect */
+        .top-search-bar input:focus {
+            border-color: var(--green);
+            box-shadow: 0 2px 10px rgba(19, 136, 8, 0.15);
+        }
+
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+                top: 18px;
+                left: 16px;
+            }
+        }
+
+        /* Zoom-out animation */
+        .page-zoom-out {
+            animation: zoomOut 0.8s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        @keyframes zoomOut {
+            0% {
+                transform: scale(2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* --- Vertical Stories Panel Styling (Updated) --- */
+
+        .story-container-wrapper {
+            position: fixed;
+            /* Positioned below the logo and offset by the margin */
+            top: var(--logo-height);
+            left: var(--container-margin);
+
+            /* Fixed height, separated from the bottom edge */
+            height: calc(100vh - var(--logo-height) - (var(--container-margin) * 2));
+            width: 70px;
+            /* Collapsed width */
+
+            background: rgba(255, 255, 255, 0.95);
+            /* Slightly less transparent */
+            border-radius: var(--container-border-radius);
+            /* Rounded corners applied */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 8;
+            transition: width 0.3s ease;
+            overflow: hidden;
+            /* Hide anything outside the box on collapse */
+        }
+
+        /* Expanded width on hover */
+        .story-container-wrapper:hover {
+            width: 200px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-list {
+            height: 100%;
+            overflow-y: scroll;
+            /* Makes the list scrollable */
+            padding: 15px 10px;
+            /* Internal padding for the scroll box effect */
+            box-sizing: border-box;
+            scrollbar-width: none;
+            /* Firefox hide scrollbar */
+        }
+
+        /* Hide scrollbar for Chrome/Safari */
+        .story-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: color 0.2s;
+        }
+
+        .story-item:hover {
+            color: var(--green);
+        }
+
+        /* UPDATED STORY ICON STYLES FOR THUMBNAILS */
+        .story-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--saffron);
+            background: rgba(255, 255, 255, 0.9);
+            margin-right: 10px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--saffron);
+            font-size: 1rem;
+            font-weight: 700;
+            /* NEW: Styles for thumbnail background */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .story-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Show story names when the container is hovered */
+        .story-container-wrapper:hover .story-name {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Media Query for Desktop Minimization (Screen Width < 1100px) --- */
+        @media (max-width: 1100px) {
+
+            /* Hide the three right and left fixed panels */
+            .story-container-wrapper,
+            .right-nav-bar,
+            .user-profile-card {
+                display: none !important;
+            }
+
+            /* Adjust the main content area to fill the whole screen horizontally */
+            .main-content {
+                left: var(--container-margin);
+                /* Start from the left margin */
+                right: var(--container-margin);
+                /* End at the right margin */
+            }
+
+            /* Optional: Center the top info header (City, AQI) */
+            .info-header {
+                position: relative;
+                /* Change fixed to relative */
+                margin: 20px auto 0;
+                /* Center horizontally below the logo */
+                width: fit-content;
+                max-width: 90%;
+                top: auto;
+                right: auto;
+            }
+        }
+
+        /* --- Updated Top Right Elegant Info Header Styling --- */
+        .info-header {
+            position: fixed;
+            top: 15px;
+            /* Slightly lower to accommodate padding */
+            right: 15px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-color);
+            z-index: 10;
+
+            /* Elegant Style */
+            background: var(--elegant-bg);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .info-header:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .blog-link {
+            text-decoration: none;
+            color: var(--saffron);
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding-right: 15px;
+            /* Separator padding */
+            border-right: 1px solid #ccc;
+            /* Subtle vertical line separator */
+        }
+
+        .blog-link:hover {
+            color: var(--green);
+        }
+
+        .city-name {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            /* Bolder city name */
+            padding-right: 15px;
+            border-right: 1px solid #ccc;
+            /* Subtle vertical line separator */
+        }
+
+        /* --- Updated Top Right Elegant Info Header Styling (Excerpt) --- */
+        /* ... (other styles) ... */
+
+        .toxicity-level {
+            /* Removed fixed padding/color; using classes for styling instead */
+            font-weight: 700;
+            padding: 4px 10px;
+            /* Keep padding for the background box */
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* New classes for specific toxicity levels */
+        .toxicity-level.high {
+            background-color: #e74c3c;
+            /* Red */
+            color: white;
+        }
+
+        .toxicity-level.medium {
+            background-color: #f39c12;
+            /* Yellow/Orange */
+            color: #333;
+        }
+
+        .toxicity-level.low {
+            background-color: #2ecc71;
+            /* Green */
+            color: white;
+        }
+
+        /* --- New User Profile Card Styling --- */
+        .user-profile-card {
+            position: fixed;
+            /* FIX: Increasing the top offset to ensure it clears the info-header */
+            /* Original header offset was 70px. Let's increase it to 90px for safe clearance. */
+            top: 100px;
+            height: 75%;
+            right: var(--container-margin);
+            width: 280px;
+            background: var(--elegant-bg);
+            border: 1px solid #eee;
+            border-radius: var(--container-border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            z-index: 9;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .profile-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            border: 3px solid white;
+            /* Ensures visibility if container has transparency */
+            box-shadow: 0 0 0 2px var(--saffron);
+            /* Ring effect */
+            flex-shrink: 0;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 2px;
+        }
+
+        .profile-bio {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .profile-description {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #555;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .profile-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .profile-nav a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 1.5rem;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+
+        .profile-nav a:hover {
+            color: var(--saffron);
+        }
+
+        /* --- New Right-Side Vertical Navbar Styling --- */
+        .right-nav-bar {
+            position: fixed;
+            /* Position to the left of the Profile Card */
+            right: calc(var(--container-margin) + var(--profile-card-width) + 50px);
+
+            top: 100px;
+            /* Perfect safe gap below logo + info header */
+            height: 77%;
+            width: var(--nav-bar-width);
+
+            background: var(--elegant-bg);
+            border: 1px solid #eee;
+            border-radius: var(--container-border-radius);
+            /* box-shadow: 0 4px 12px rgba(250, 250, 250, 250); */
+            padding: 15px 0;
+            z-index: 9;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            /* Spacing between icons */
+        }
+
+        .nav-icon {
+            width: 28px;
+            /* or 24px / 32px */
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 1.6rem;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: block;
+        }
+
+        .nav-item a:hover {
+            color: var(--saffron);
+            transform: scale(1.05);
+        }
+
+        .nav-item.active a {
+            color: var(--green);
+            transform: scale(1.15);
+            transition: 0.2s ease;
+        }
+
+
+        /* ================================================================ */
+        /* ===================   CENTER FEED CONTAINER   ================== */
+        /* ================================================================ */
+
+        .main-feed-container {
+            position: fixed;
+            top: 103px;
+            left: 43%;
+            transform: translateX(-50%);
+            width: 680px;
+            height: calc(100vh - 160px);
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .feed-scroll-area {
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .feed-scroll-area::-webkit-scrollbar {
+            width: 0;
+        }
+
+        .feed-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Alternation logic */
+        .left-post .post-box {
+            order: 1;
+        }
+
+        .left-post .comment-box {
+            order: 2;
+        }
+
+        .right-post .comment-box {
+            order: 1;
+        }
+
+        .right-post .post-box {
+            order: 2;
+        }
+
+        /* Post box */
+        .post-box {
+            width: 55%;
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .post-header {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .post-user-pic {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--saffron), var(--green));
+            border-radius: 50%;
+        }
+
+        .post-img,
+        .post-video {
+            /* Changed to affect both image and video */
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 10px;
+            /* Ensure media is clickable and fits the box */
+            cursor: pointer;
+            display: block;
+        }
+
+        .post-video::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+
+        .post-video::-moz-media-controls {
+            display: none !important;
+        }
+
+        .post-video::--ms-media-controls {
+            display: none !important;
+        }
+
+        /* Ensure the video inside the POPUP still has controls */
+        #popupVideo {
+            pointer-events: auto !important;
+            /* Override the feed style */
+        }
+
+        .post-hashtag {
+            font-size: 0.8rem;
+            color: var(--green);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+
+        /* Comments */
+        .comment-box {
+            width: 45%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #eee;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .comment-box::-webkit-scrollbar {
+            width: 5px;
+            /* width of the scrollbar */
+        }
+
+        .comment-box::-webkit-scrollbar-thumb {
+            background: #ccc;
+            /* color of the scroll thumb */
+            border-radius: 10px;
+            /* round the corner */
+        }
+
+        .comment {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            /* Ensures the username + pic stays together */
+            flex-shrink: 0;
+        }
+
+        .comment-user-pic {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            /* Default placeholder color - will be overridden by JS for random colors */
+            background: #ccc;
+            flex-shrink: 0;
+            margin-right: 8px;
+            /* Space between pic and text */
+            margin-top: 2px;
+            /* Small vertical adjustment */
+        }
+
+        .comment-content-wrapper {
+            /* Contains username and comment text, allows wrapping */
+            flex-grow: 1;
+            font-size: 0.9rem;
+            line-height: 1.3;
+            word-break: break-word;
+            min-width: 0;
+        }
+
+        .comment-username {
+            font-size: 0.85rem;
+            /* Smaller username font */
+            font-weight: 500;
+            /* Clean, non-bold look */
+            color: #333;
+            margin-right: 4px;
+            /* Small space before the comment text */
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .comment-text {
+            font-size: 0.9rem;
+            color: #555;
+            display: block;
+            /*word-break: break-word; /* Prevents text overflow */
+        }
+
+        .comment-time {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .post-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        /* MAIN BOX */
+        .popup-container {
+            background: white;
+            width: 75%;
+            height: 80vh;
+            border-radius: 12px;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* LEFT = IMAGE */
+        .popup-left {
+            width: 60%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .popup-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* RIGHT = COMMENTS */
+        .popup-right {
+            width: 40%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .popup-details {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .popup-comments {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .popup-add-comment {
+            display: flex;
+            padding: 8px;
+            border-top: 1px solid #ddd;
+        }
+
+        #popupCommentInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 6px 8px;
+            font-size: 14px;
+            background: none;
+        }
+
+        #popupCommentBtn {
+            background: var(--green);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            margin-left: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .popup-hashtag {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .popup-comments::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .popup-comments::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        /* --- MUTE BUTTON STYLING --- */
+        .mute-button {
+            position: absolute;
+            bottom: 20px;
+            /* Distance from the bottom of the video */
+            right: 20px;
+            /* Distance from the right of the video */
+            background: rgba(0, 0, 0, 0.5);
+            /* Semi-transparent black background */
+            color: white;
+            padding: 8px 10px;
+            border-radius: 50%;
+            /* Makes it circular */
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 1001;
+            /* Ensure it is above the video */
+            line-height: 1;
+            /* Fix vertical alignment for the emoji */
+            transition: background 0.2s;
+            display: none;
+            /* Hidden by default until a video is opened */
+        }
+
+        .mute-button:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Arrows */
+        .popup-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .popup-nav.left {
+            left: 0.1%;
+        }
+
+        .popup-nav.right {
+            right: 0.1%;
+        }
+
+
+        .add-comment {
+            display: flex;
+            align-items: center;
+            margin-top: 6px;
+            padding: 4px 0;
+        }
+
+        .comment-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: none;
+            padding: 6px 4px;
+        }
+
+        .comment-btn {
+            border: none;
+            background: none;
+            color: var(--green);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-comment {
+            margin-left: 10px;
+            color: red;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .user-comment:hover .delete-comment {
+            opacity: 1;
+            /* Delete shows on hover */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logo">
+        <span class="saffron">SHAKTI</span><span class="green">-IND</span>
+    </div>
+
+    <div class="top-search-bar">
+        <input type="text" placeholder="Search..." />
+    </div>
+
+    <div class="info-header">
+
+        <a href="#user-blog" class="blog-link">
+            Be Brave Enough To Find Trust Worthy 
+        </a>
+
+        <div class="toxicity-level low">
+            NORMAL AQI
+        </div>
+
+        <div class="city-name">
+            Place: SRIKALAHASTHI
+        </div>
+
+    </div>
+
+    <div class="user-profile-card">
+        <div class="profile-header">
+            <div class="profile-photo"></div>
+            <div>
+                <div class="profile-name" id="profileUsername">
+                    ShaktiUser_01
+                </div>
+                <div class="profile-bio">
+                    🇮🇳 Tech | Writer | Explorer
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-description">
+            Dedicated to ethical tech and community safety. Sharing daily insights on local news and educational
+            content.
+        </div>
+
+        <div class="profile-nav">
+            <a href="#pictures" title="Pictures">P</a>
+            <a href="#blogs" title="Blogs">B</a>
+            <a href="#videos" title="Videos">V</a>
+            <a href="#saved" title="Saved">S</a>
+        </div>
+    </div>
+
+    <div class="right-nav-bar">
+        <div class="nav-item active">
+            <a href="HP2.html" title="Home">🏠</a>
+        </div>
+        <div class="nav-item">
+            <a href="#safety" title="Safety">🚨</a>
+        </div>
+        <div class="nav-item">
+            <a href="community.html" title="Community">👥</a>
+        </div>
+        <div class="nav-item">
+            <a href="" title="Profile">👤</a>
+        </div>
+        <div class="nav-item">
+            <a href="chat.html" title="Profile">
+                <div class="nav-item">
+                    <!-- <a href="safety_page.html" title="Safety"> -->
+                        <img src="msg.png" alt="Home" class="nav-icon">
+                    </a>
+                </div>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="features.html" title="more">
+                  <div class="nav-item">
+                        <img src="app.png" alt="Home" class="nav-icon">
+                    </div>
+                </a>
+        </div>
+    </div>
+
+    <div class="main-feed-container">
+        <div class="feed-scroll-area" id="feed"></div>
+    </div>
+
+    <div id="postPopup" class="post-popup">
+        <div class="popup-container">
+
+            <div class="popup-left">
+                <img id="popupImage" class="popup-image" style="display: none;">
+                <video id="popupVideo" class="popup-image" muted loop style="display: none;"></video>
+                <span id="muteButton" class="mute-button">
+                    🔊
+                </span>
+            </div>
+
+            <div class="popup-right">
+                <div class="popup-details">
+                    <div class="popup-hashtag" id="popupCaption"></div>
+                    <div class="popup-comments" id="popupComments"></div>
+                    <div class="popup-add-comment">
+                        <input type="text" id="popupCommentInput" placeholder="Add a comment...">
+                        <button id="popupCommentBtn">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="close-btn" onclick="closePopup()">×</div>
+
+        </div>
+        <div class="popup-nav left" onclick="prevPost()">❮</div>
+        <div class="popup-nav right" onclick="nextPost()">❯</div>
+    </div>
+
+    <div class="story-container-wrapper">
+        <div class="story-list" id="storyList">
+        </div>
+    </div>
+
+    <script>
+        const navItems = document.querySelectorAll(".right-nav-bar .nav-item");
+
+        navItems.forEach(item => {
+            item.addEventListener("click", () => {
+
+                // remove active from all
+                navItems.forEach(i => i.classList.remove("active"));
+
+                // add active to clicked one
+                item.classList.add("active");
+            });
+        });
+    </script>
+    <script>
+        const username = localStorage.getItem("user_session");
+
+        if (!username) {
+            // User not logged in
+            window.location.href = "login_page.html";
+        } else {
+            document.getElementById("profileUsername").innerText = username;
+        }
+    </script>
+
+    <script>
+        function rearrangePosts() {
+            const visibleRows = [...document.querySelectorAll(".feed-row")]
+                .filter(row => row.style.display !== "none");
+
+            visibleRows.forEach((row, index) => {
+                row.classList.remove("left-post", "right-post");
+
+                if (index % 2 === 0) {
+                    row.classList.add("left-post");
+                } else {
+                    row.classList.add("right-post");
+                }
+            });
+        }
+    </script>
+
+    <script>
+        let currentPostIndex = 0;
+
+        // Helper function to get visible posts (Post boxes are the targets)
+        function getVisiblePosts() {
+            return [...document.querySelectorAll(".feed-row")]
+                .filter(row => row.style.display !== "none")
+                .map(row => row.querySelector(".post-box"));
+        }
+
+        // Function to update click handlers on feed images/videos
+        function updateVisiblePostClickEvents() {
+            let visiblePosts = getVisiblePosts();
+
+            visiblePosts.forEach((post, i) => {
+                // Target both img and video
+                const media = post.querySelector(".post-img, .post-video");
+
+                if (media) {
+                    // Attach the click event using the element's property
+                    media.onclick = () => openPost(i);
+                }
+            });
+        }
+
+        let activePostRow = null;
+
+        // CORRECTED: Added popupVideo.play()
+        function openPost(index) {
+            let visiblePosts = getVisiblePosts();
+
+            // 1. Get the current row and post data
+            activePostRow = visiblePosts[index].parentElement;
+            const post = visiblePosts[index];
+
+            // 2. Identify media elements in the popup
+            const popupImage = document.getElementById("popupImage");
+            const popupVideo = document.getElementById("popupVideo");
+            const muteButton = document.getElementById("muteButton");
+
+            // 3. Get the media source and type from the post-box
+            const mediaElement = post.querySelector(".post-img, .post-video");
+            const isVideo = mediaElement.classList.contains("post-video");
+
+            // 4. Set media source and visibility
+            if (isVideo) {
+                popupVideo.src = mediaElement.src;
+                popupVideo.style.display = "block";
+                popupImage.style.display = "none";
+
+                popupVideo.load();
+                popupVideo.play();
+
+                // MUTE BUTTON LOGIC FOR VIDEO:
+                muteButton.style.display = "block";
+                muteButton.innerHTML = popupVideo.muted ? '🔇' : '🔊'; // Set initial icon
+            } else {
+                popupImage.src = mediaElement.src;
+                popupImage.style.display = "block";
+                popupVideo.style.display = "none";
+                popupVideo.pause(); // Pause any running popup video
+
+                // MUTE BUTTON LOGIC FOR IMAGE:
+                muteButton.style.display = "none";
+            }
+
+            // 5. set hashtag
+            document.getElementById("popupCaption").innerText =
+                post.querySelector(".post-hashtag").innerText;
+
+            // 6. load ALL comments into popup
+            const commentsHTML = activePostRow.querySelector(".comment-box").innerHTML;
+            document.getElementById("popupComments").innerHTML = commentsHTML;
+
+            // Force all comments in the popup to be visible
+            document.querySelectorAll("#popupComments .comment").forEach(c => {
+                c.style.removeProperty('display');
+            });
+
+            activateDeleteComment();
+
+            // 7. Show the popup
+            document.getElementById("postPopup").style.display = "flex";
+            currentPostIndex = index; // Set index for nav
+        }
+
+        // --- Comment/Utility Functions (Unchanged) ---
+
+        document.getElementById("popupCommentBtn").addEventListener("click", () => {
+            const input = document.getElementById("popupCommentInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Retrieve the active username from the profile card
+            const currentUsername = document.getElementById("profileUsername").innerText;
+
+            const newCommentHTML = `
+        <div class="comment user-comment">
+            <div class="comment-user-pic" style="background: linear-gradient(45deg, var(--saffron), var(--green));"></div>
+            <div class="comment-content-wrapper">
+                <span class="comment-username">${currentUsername}</span>
+                <span class="comment-text">${text}</span>
+            </div>
+            <span class="delete-comment">Delete</span>
+        </div>
+    `;
+
+            // FIX 1: Insert new comment at the top of the popup comments list
+            document.getElementById("popupComments").insertAdjacentHTML('afterbegin', newCommentHTML);
+
+            // FIX 2: Insert new comment at the top of the feed comment box
+            activePostRow.querySelector(".comment-box").insertAdjacentHTML('afterbegin', newCommentHTML);
+
+            input.value = "";
+
+            activateDeleteComment();
+        });
+
+        function limitFeedComments() {
+            document.querySelectorAll(".comment-box").forEach(box => {
+                const comments = box.querySelectorAll(".comment");
+
+                // If more than 5 comments, hide the rest
+                comments.forEach((c, i) => {
+                    if (i >= 5) {
+                        c.style.display = "none";
+                    }
+                });
+            });
+        }
+
+        function activateDeleteComment() {
+            // DELETE from POPUP and FEED
+            document.querySelectorAll(".delete-comment").forEach(btn => {
+                btn.onclick = () => {
+                    const commentDiv = btn.parentElement;
+                    const textToRemove = commentDiv.innerHTML;
+
+                    // Remove from popup
+                    commentDiv.remove();
+
+                    // Remove from feed also
+                    document.querySelectorAll(".comment-box .comment").forEach(realComment => {
+                        if (realComment.innerHTML === textToRemove) {
+                            realComment.remove();
+                        }
+                    });
+                };
+            });
+        }
+
+        function closePopup() {
+            document.getElementById("postPopup").style.display = "none";
+            // Stop the video when closing the popup
+            document.getElementById("popupVideo").pause();
+        }
+
+        function nextPost() {
+            let visiblePosts = getVisiblePosts();
+            currentPostIndex = (currentPostIndex + 1) % visiblePosts.length;
+            openPost(currentPostIndex);
+        }
+
+        function prevPost() {
+            let visiblePosts = getVisiblePosts();
+            currentPostIndex = (currentPostIndex - 1 + visiblePosts.length) % visiblePosts.length;
+            openPost(currentPostIndex);
+        }
+    </script>
+
+    <script>
+        // Function to handle the mute/unmute logic
+        document.getElementById('muteButton').addEventListener('click', function () {
+            const video = document.getElementById('popupVideo');
+            if (video.muted) {
+                video.muted = false;
+                this.innerHTML = '🔊'; // Unmuted Icon
+            } else {
+                video.muted = true;
+                this.innerHTML = '🔇'; // Muted Icon
+            }
+        });
+    </script>
+
+    <script>
+
+        // NEW: Global map for storing the randomly selected image path for each category
+        const categoryThumbnails = {};
+
+        // ALL CATEGORY FOLDER NAMES (match your folders)
+        const categories = [
+            "culture", "economy", "education", "entertainment",
+            "ethical", "health", "legal", "localnews",
+            "news", "shaktisafety", "society", "sports",
+            "students", "technology"
+        ];
+
+        // Robust loader: tries different relative prefixes and common extensions
+        async function loadImagesFromFolder(category) {
+            const prefixes = ["pics", "../pics", "./pics"];
+            const mediaExts = [
+                { ext: "jpg", type: "image" },
+                { ext: "png", type: "image" },
+                { ext: "webp", type: "image" },
+                { ext: "jpeg", type: "image" },
+                { ext: "avif", type: "image" },
+                { ext: "mp4", type: "video" },
+                { ext: "webm", type: "video" }
+            ];
+            let mediaItems = [];
+            let allImagePaths = []; // NEW: List to store ALL image paths for random selection
+
+            for (let p = 0; p < prefixes.length; p++) {
+                let prefix = prefixes[p];
+                mediaItems = [];
+                let index = 1;
+                while (true) {
+                    let foundThisIndex = false;
+
+                    for (let { ext, type } of mediaExts) {
+                        const path = `${prefix}/${category}/${index}.${ext}`;
+                        try {
+                            const res = await fetch(path, { method: "HEAD" });
+                            if (res && res.ok) {
+                                mediaItems.push({ path, type });
+                                foundThisIndex = true;
+
+                                // CRITICAL CHANGE: Collect all image paths for later random selection
+                                if (type === 'image') {
+                                    allImagePaths.push(path);
+                                }
+
+                                break;
+                            }
+                        } catch (e) {
+                            // ignore network errors for this attempt
+                        }
+                    }
+
+                    if (!foundThisIndex) break;
+                    index++;
+                    if (index > 500) break;
+                }
+
+                // Optimization: If media items are found under this prefix, stop searching prefixes
+                if (mediaItems.length > 0) break;
+            }
+
+            // NEW LOGIC: Randomly select one image path for the thumbnail
+            if (allImagePaths.length > 0) {
+                const randomIndex = Math.floor(Math.random() * allImagePaths.length);
+                categoryThumbnails[category] = allImagePaths[randomIndex]; // Store the random path
+            } else {
+                categoryThumbnails[category] = null; // Store null if no image found
+            }
+
+            return mediaItems; // Return all media for the feed
+        }
+
+
+        // Auto-generate comments (function is unchanged)
+        function generateComments(count) {
+            const names = [
+                "Rahul_01", "Sneha_06", "Meera_10", "Kiran__02", "Arjun_66", "Nisha_55",
+                "Vijay_2006", "Somu_18", "Aisha_30", "Rohit_45", "Pooja_008", "Kavya__66",
+                "Manoj_99", "Harsha_33", "Yash_93", "Shivani_25"
+            ];
+
+            const commentTexts = [
+                "Wowww 😍🔥", "Beautiful picture!", "Loved this ❤️", "This is amazing 🔥",
+                "Keep it up bro!", "Superb da ✨", "Epic shot 😎📸", "Feeling motivated!",
+                "This made my day 😌", "Nice click 👏", "Omg where is this place? 🤩",
+                "Love the vibe 💙", "Too good anna 🔥", "Respect 💯", "Hahaha awesome 😂",
+                "Clean edit bro!", "You're improving daily 🔥", "Great capture 😍",
+                "Legend move 💫", "Lovely moment ❤️"
+            ];
+
+            let list = [];
+
+            for (let i = 0; i < count; i++) {
+                let randomUser = names[Math.floor(Math.random() * names.length)];
+                let randomComment = commentTexts[Math.floor(Math.random() * commentTexts.length)];
+                const randomColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+
+                list.push(`
+            <div class="comment">
+                <div class="comment-user-pic" style="background-color: ${randomColor};"></div>
+                <div class="comment-content-wrapper">
+                    <span class="comment-username">${randomUser}</span>
+                    <span class="comment-text">${randomComment}</span>
+                </div>
+            </div>
+        `);
+            }
+
+            return list.join("");
+        }
+
+
+        // Generate posts for home OR category (FINAL WORKING VERSION)
+        async function generateFeed(filterCategory = null) {
+            const feed = document.getElementById("feed");
+
+            // Only clear the feed if it's a new filter being applied (not on initial load)
+            if (filterCategory) {
+                feed.innerHTML = "";
+            } else if (feed.children.length > 0) {
+                // If we are loading the home feed and it's already built, skip re-building
+                return;
+            }
+
+            let rows = [];
+            const categoriesToLoad = filterCategory ? [filterCategory] : categories;
+
+            // IMPORTANT: Load ALL categories to populate categoryThumbnails
+            for (let cat of categoriesToLoad) {
+                let mediaItems = await loadImagesFromFolder(cat);
+
+                mediaItems.forEach((item) => {
+                    rows.push({
+                        category: cat,
+                        mediaPath: item.path,
+                        mediaType: item.type,
+                        hashtag: "#" + cat,
+                        index: rows.length
+                    });
+                });
+            }
+
+            // Sort rows randomly before building the HTML
+            rows.sort(() => Math.random() - 0.5);
+
+            // Build HTML
+            rows.forEach((row, i) => {
+
+                let mediaHTML;
+
+                if (row.mediaType === "video") {
+                    mediaHTML = `
+                <video src="${row.mediaPath}" 
+                       class="post-video" 
+                       muted loop 
+                       autoplay 
+                       onmouseover="this.play()" 
+                       onmouseout="this.pause()"> 
+                </video>`;
+                } else {
+                    mediaHTML = `<img src="${row.mediaPath}" class="post-img">`;
+                }
+
+                feed.innerHTML += `
+            <div class="feed-row" data-category="${row.category}" style="display: flex;">
+                <div class="post-box">
+                    <div class="post-header">
+                        <div class="post-user-pic"></div>
+                        <div>
+                            <div class="post-username">${row.category.toUpperCase()} USER</div>
+                            <div class="post-time">${i + 1} hr ago</div>
+                        </div>
+                    </div>
+                    ${mediaHTML}
+                    <div class="post-hashtag">${row.hashtag}</div>
+                </div>
+
+                <div class="comment-box">
+                    ${generateComments(200)}
+                </div>
+            </div>
+        `;
+            });
+
+            // Re-arrange for the left/right alternation
+            rearrangePosts();
+
+            // CALL THE FUNCTION THAT ADDS THE CLICK HANDLERS TO THE NEWLY CREATED POSTS
+            updateVisiblePostClickEvents();
+            activateCommentSystem();
+        }
+
+        // Array of story names (Moved here from the deleted script block)
+        const storyNames = [
+            "Entertainment", "Society", "News", "Localnews",
+            "Legal", "Students", "Educational", "Ethical", "Shakti Safety",
+            "Culture", "Health", "Economy", "Technology", "Sports"
+        ];
+
+        // NEW: Function to initialize the stories (icons) and load the feed
+        async function initializeStories() {
+            const storyList = document.getElementById('storyList');
+            // Clear existing stories just in case
+            storyList.innerHTML = "";
+
+            // 1. Pre-load: Run generateFeed() to populate categoryThumbnails and build the main feed
+            await generateFeed(null);
+
+            // 2. Build Story HTML using the stored paths
+            storyNames.forEach(name => {
+                const categoryKey = name.toLowerCase().replace(/\s/g, '');
+                const initial = name.charAt(0);
+                const thumbPath = categoryThumbnails[categoryKey];
+
+                const storyItem = document.createElement('a');
+                const hrefKey = name.toLowerCase().replace(/\s/g, '');
+                storyItem.href = `#${hrefKey}`;
+                storyItem.classList.add('story-item');
+                storyItem.title = name;
+
+                // Set the content for fallback (initials)
+                const iconContent = thumbPath ? '' : initial;
+
+                storyItem.innerHTML = `
+            <div class="story-icon">${iconContent}</div>
+            <div class="story-name">${name}</div>
+        `;
+
+                // CRITICAL JAVASCRIPT: Manually set background image style if a path exists
+                const storyIcon = storyItem.querySelector('.story-icon');
+                if (thumbPath) {
+                    storyIcon.style.backgroundImage = `url('${thumbPath}')`;
+                    storyIcon.style.color = 'transparent'; // Hide initials
+                    storyIcon.style.border = '2px solid var(--green)'; // Change border color for image
+                    storyIcon.style.backgroundSize = 'cover'; // Ensure CSS is present (redundant if you kept my previous CSS, but safe to include in thought)
+                    storyIcon.style.backgroundPosition = 'center'; // Ensure CSS is present
+                } else {
+                    storyIcon.style.border = '2px solid var(--saffron)'; // Fallback to saffron border
+                }
+
+                storyList.appendChild(storyItem);
+            });
+
+            // 3. Re-attach story click handlers
+            document.querySelectorAll(".story-item").forEach(item => {
+                item.addEventListener("click", () => {
+                    const cat = item.title.toLowerCase().replace(/\s/g, "");
+                    generateFeed(cat).then(() => {
+                        limitFeedComments();
+                    });
+                });
+            });
+
+        }
+
+        // Final function to handle comments
+        function activateCommentSystem() {
+            document.querySelectorAll(".feed-row").forEach((row) => {
+
+                const input = row.querySelector(".comment-input");
+                const btn = row.querySelector(".comment-btn");
+                const commentBox = row.querySelector(".comment-box");
+
+                if (!input || !btn || !commentBox) return;
+
+                btn.onclick = () => {
+                    const text = input.value.trim();
+                    if (!text) return;
+
+                    // Retrieve the active username from the profile card, which is reliable
+                    const currentUsername = document.getElementById("profileUsername").innerText;
+
+                    const newCommentHTML = `
+                <div class="comment user-comment">
+                    <div class="comment-user-pic" style="background: linear-gradient(45deg, var(--saffron), var(--green));"></div>
+                    <div class="comment-content-wrapper">
+                        <span class="comment-username">${currentUsername}</span>
+                        <span class="comment-text">${text}</span>
+                    </div>
+                    <span class="delete-comment">Delete</span>
+                </div>
+            `;
+
+                    // FIX 3: Insert new comment at the top of the feed comment box
+                    commentBox.insertAdjacentHTML('afterbegin', newCommentHTML);
+                    input.value = "";
+
+                    activateDeleteComment();
+                };
+            });
+        }
+
+
+        // FINAL STARTUP SEQUENCE: Use window.onload to run the async initialization and the transition logic
+        window.onload = () => {
+            // Start the whole page initialization sequence
+            initializeStories().then(() => {
+                const body = document.body;
+
+                // 1. Check if the 'skipTransition' flag is set in Session Storage
+                if (sessionStorage.getItem('skipTransition')) {
+                    // Flag is set: Skip the transition.
+                    body.style.opacity = "1";
+                    body.style.transform = "scale(1)";
+                    body.style.transition = "none";
+
+                } else {
+                    // Flag is NOT set: Run the animation
+                    requestAnimationFrame(() => {
+                        body.style.opacity = "1";
+                        body.classList.add("page-zoom-out");
+
+                        // 2. Set the flag so the next refresh skips the animation
+                        sessionStorage.setItem('skipTransition', 'true');
+                    });
+                }
+
+                // ALSO: Ensure comments are limited once feed is built
+                limitFeedComments();
+            });
+        };
+    </script>
+</body>
+
+</html>
